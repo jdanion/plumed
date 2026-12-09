@@ -12,6 +12,10 @@ Usage (SpeechExec and Dragon closed):
     python scripts/speechmike/bridge.py --setup   # once: choose the buttons
     python scripts/speechmike/bridge.py           # leave it running
 Then, in Plumed, Settings > Shortcuts: click a shortcut and press its button.
+
+Start with Windows, without a console: `scripts\\speechmike\\build-exe.bat` builds
+plumed-speechmike.exe (PyInstaller) into the Startup folder and launches it.
+To change the buttons, run --setup again: the exe reads the file at startup.
 """
 
 import argparse
