@@ -62,8 +62,15 @@ def main() -> None:
     start = time.monotonic()
     try:
         while True:
-            for index, handle in handles:
-                data = handle.read(64)
+            for index, handle in list(handles):
+                try:
+                    data = handle.read(64)
+                except OSError as error:
+                    # Windows opens its own mouse and keyboard collections
+                    # but refuses to read them: drop it, keep the others.
+                    out(f"    [{index}] not readable, ignored: {error}")
+                    handles.remove((index, handle))
+                    continue
                 if data:
                     hexa = " ".join(f"{byte:02x}" for byte in data)
                     out(f"{time.monotonic() - start:8.3f}s [{index}] {hexa}")
